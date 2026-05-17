@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.home-root {
+  width: 100vw;
+  height: 100vh;
+  background: #0a0a0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Sora', sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Ambient background */
+.home-root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 50%, rgba(99, 76, 255, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 30%, rgba(20, 184, 166, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 60% 80%, rgba(244, 63, 94, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle grid overlay */
+.home-root::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.chat-frame {
+  position: relative;
+  z-index: 1;
+  width: min(1200px, 96vw);
+  height: min(780px, 94vh);
+  display: flex;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(14, 14, 22, 0.92);
+  backdrop-filter: blur(40px);
+  box-shadow:
+    0 0 0 1px rgba(99, 76, 255, 0.08),
+    0 40px 120px rgba(0, 0, 0, 0.7),
+    0 0 80px rgba(99, 76, 255, 0.06);
+}
+
+/* SIDEBAR PANEL */
+.sidebar-panel {
+  width: 300px;
+  min-width: 300px;
+  height: 100%;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(10, 10, 18, 0.6);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.35s ease;
+}
+
+/* CHAT PANEL */
+.chat-panel {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .chat-frame {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+  }
+
+  .sidebar-panel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-width: 100%;
+    z-index: 10;
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .sidebar-panel.hidden-mobile {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .chat-panel.hidden-mobile {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

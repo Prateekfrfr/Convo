@@ -1,0 +1,10 @@
+Name: Ethan Walker
+Username: ethan_walker
+Email: ethan.walker@example.com
+Password: Welcome@123
+Phone: +1 415-555-0187
+
+Address:
+742 Evergreen Terrace
+Springfield, IL 62704
+USA
