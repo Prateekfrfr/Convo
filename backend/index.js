@@ -1,6 +1,4 @@
-// index.js — entry point
-// FIX: dotenv.config() must be the very first line before any other imports
-// that reference process.env (e.g. socket.js, dbconnect.js)
+
 import dotenv from 'dotenv';
 dotenv.config();
 
